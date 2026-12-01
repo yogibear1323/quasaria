@@ -1,10 +1,10 @@
 {
  "version": 2,
- "generatedAt": "2026-12-01T18:32:43.615Z",
+ "generatedAt": "2026-12-01T21:26:52.395Z",
  "networkStatus": {
   "indicator": "none",
   "description": "All Systems Operational",
-  "updatedAt": "2026-12-01T18:19:09.489Z",
+  "updatedAt": "2026-12-01T21:15:27.180Z",
   "url": "https://status.stellar.org",
   "issues": [],
   "degraded": []
@@ -25,7 +25,7 @@
    "kind": "blog",
    "home": "https://stellar.org/blog/developers",
    "feed": "https://stellar.org/blog/developers/rss.xml",
-   "count": 5,
+   "count": 6,
    "ok": true
   },
   {
@@ -129,6 +129,20 @@
   }
  ],
  "items": [
+  {
+   "id": "1v5rvat",
+   "title": "Meridian 2026: Institutional Briefing",
+   "url": "https://stellar.org/blog/foundation-news/meridian-2026-institutional-briefing",
+   "publishedAt": "2026-12-01T00:00:00.000Z",
+   "excerpt": "What a central securities depository, banks, asset managers, and payment companies said at Meridian 2026 about tokenization and stablecoins on Stellar. Each claim links to the session recording.",
+   "image": "https://cdn.sanity.io/images/e2r40yh6/production-i18n/72084a488ad75911bf9eef12b95960fed914888e-2048x1536.png",
+   "source": "sdf",
+   "sourceName": "Stellar Development Foundation",
+   "kind": "blog",
+   "tags": [
+    "ecosystem"
+   ]
+  },
   {
    "id": "1wg773t",
    "title": "Soroban Rust SDK v30.0.0 released",
@@ -557,8 +571,8 @@
    "publishedAt": "2026-09-28T00:00:00.000Z",
    "excerpt": "What contract developers need to know about Soroban Rust SDK v28: spec shaking v2, migration-friendly contract data, sparse events, executable references, and native contract uploads in tests.",
    "image": "https://cdn.sanity.io/images/e2r40yh6/production-i18n/264a703e7b995d9d7f0a7801ea69ea22f7286eb1-2048x1536.png",
-   "source": "sdf",
-   "sourceName": "Stellar Development Foundation",
+   "source": "sdf-dev",
+   "sourceName": "Stellar Developers blog",
    "kind": "blog",
    "tags": [
     "developers"

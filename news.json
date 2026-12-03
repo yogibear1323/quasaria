@@ -1,10 +1,10 @@
 {
  "version": 2,
- "generatedAt": "2026-12-02T21:26:51.183Z",
+ "generatedAt": "2026-12-03T00:56:18.054Z",
  "networkStatus": {
   "indicator": "none",
   "description": "All Systems Operational",
-  "updatedAt": "2026-12-02T20:24:21.403Z",
+  "updatedAt": "2026-12-03T00:44:47.149Z",
   "url": "https://status.stellar.org",
   "issues": [],
   "degraded": []
@@ -129,6 +129,20 @@
   }
  ],
  "items": [
+  {
+   "id": "1fpul5o",
+   "title": "JS Stellar SDK v17.5.0 released",
+   "url": "https://github.com/stellar/js-stellar-sdk/releases/tag/v17.5.0",
+   "publishedAt": "2026-12-02T21:28:55.000Z",
+   "excerpt": "v17.5.0 Added rpc.inspectDiagnosticEvents() returns the diagnostic events of a sendTransaction, getTransaction, simulateTransaction or getTransactions response, with topics and data as native values…",
+   "image": null,
+   "source": "js-stellar-sdk",
+   "sourceName": "JavaScript Stellar SDK releases",
+   "kind": "release",
+   "tags": [
+    "developers"
+   ]
+  },
   {
    "id": "1v5rvat",
    "title": "Meridian 2026: Institutional Briefing",
@@ -349,21 +363,6 @@
    "url": "https://github.com/stellar/js-stellar-sdk/releases/tag/v16.4.0",
    "publishedAt": "2026-10-21T20:29:34.000Z",
    "excerpt": "v16.4.0: Protocol 30 Added Protocol 30 XDR: the bundled schema is regenerated from stellar-xdr v30.0. v16 can decode the new types, including CAP-84 muxed contract addresses, but Address…",
-   "image": null,
-   "source": "js-stellar-sdk",
-   "sourceName": "JavaScript Stellar SDK releases",
-   "kind": "release",
-   "tags": [
-    "protocol",
-    "developers"
-   ]
-  },
-  {
-   "id": "1fc69su",
-   "title": "JS Stellar SDK v17.3.0 released",
-   "url": "https://github.com/stellar/js-stellar-sdk/releases/tag/v17.3.0",
-   "publishedAt": "2026-10-21T18:57:29.000Z",
-   "excerpt": "v17.3.0: Protocol 30 Added CAP-84 muxed contract (W…) addresses. StrKey adds encodeMuxedContract(), decodeMuxedContract() and isValidMuxedContract(). Address adds the muxedContract type and…",
    "image": null,
    "source": "js-stellar-sdk",
    "sourceName": "JavaScript Stellar SDK releases",

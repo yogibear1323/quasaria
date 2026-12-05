@@ -1,10 +1,10 @@
 {
  "version": 2,
- "generatedAt": "2026-12-04T21:21:11.149Z",
+ "generatedAt": "2026-12-05T00:40:55.749Z",
  "networkStatus": {
   "indicator": "none",
   "description": "All Systems Operational",
-  "updatedAt": "2026-12-04T18:59:22.963Z",
+  "updatedAt": "2026-12-04T21:25:47.525Z",
   "url": "https://status.stellar.org",
   "issues": [],
   "degraded": []
@@ -129,6 +129,20 @@
   }
  ],
  "items": [
+  {
+   "id": "1ofa7z2",
+   "title": "Stellar Ambassador Program: November 2026",
+   "url": "https://stellar.org/blog/developers/stellar-ambassador-program-november-2026",
+   "publishedAt": "2026-12-04T00:00:00.000Z",
+   "excerpt": "From Bolivia's National Startups Hackathon to 53 new Instawards across eight chapters, here's what the Stellar Ambassador Program's chapters built in November 2026.",
+   "image": "https://cdn.sanity.io/images/e2r40yh6/production-i18n/c1c5c8351ae7137f3c66f1c13d685e15f1acb1f7-2400x1920.png",
+   "source": "sdf",
+   "sourceName": "Stellar Development Foundation",
+   "kind": "blog",
+   "tags": [
+    "developers"
+   ]
+  },
   {
    "id": "v1fftr",
    "title": "Stellar's Quantum Preparedness Update: Where We Are and What's Next",
@@ -454,8 +468,8 @@
    "publishedAt": "2026-10-19T00:00:00.000Z",
    "excerpt": "Chainlink Data Feeds and Data Streams are live on Stellar mainnet. How the push and pull models work, and how to verify the deployments yourself without spending a stroop.",
    "image": "https://cdn.sanity.io/images/e2r40yh6/production-i18n/71dc7537f1b0c6bb5f27d1de6df8d4a28dce5dbc-1024x768.png",
-   "source": "sdf",
-   "sourceName": "Stellar Development Foundation",
+   "source": "sdf-dev",
+   "sourceName": "Stellar Developers blog",
    "kind": "blog",
    "tags": [
     "developers",
@@ -799,22 +813,6 @@
    "publishedAt": "2026-08-13T00:00:00.000Z",
    "excerpt": "Adapter (Protocol 28) is a builder-focused Stellar upgrade: faster consensus, atomic upgrades for contract fleets, and migration-friendly contract data.",
    "image": "https://cdn.sanity.io/images/e2r40yh6/production-i18n/e15adf6bb28e17ce71ad1757a4493fe8790bb747-2048x1536.png",
-   "source": "sdf-dev",
-   "sourceName": "Stellar Developers blog",
-   "kind": "blog",
-   "tags": [
-    "protocol",
-    "developers",
-    "mainnet"
-   ]
-  },
-  {
-   "id": "tayd5b",
-   "title": "Adapter, Protocol 28 Upgrade Guide",
-   "url": "https://stellar.org/blog/developers/adapter-protocol-28-upgrade-guide",
-   "publishedAt": "2026-08-13T00:00:00.000Z",
-   "excerpt": "Prepare for Adapter, Protocol 28 on Stellar: key dates, release links, preparation steps for SDKs, infrastructure, and validators, and a summary of breaking changes.",
-   "image": "https://cdn.sanity.io/images/e2r40yh6/production-i18n/2011949a40caa4bb29d0b30c6ce7c475e3e188d0-2048x1536.png",
    "source": "sdf-dev",
    "sourceName": "Stellar Developers blog",
    "kind": "blog",

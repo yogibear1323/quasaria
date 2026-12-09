@@ -1,10 +1,10 @@
 {
  "version": 2,
- "generatedAt": "2026-12-08T18:25:27.559Z",
+ "generatedAt": "2026-12-09T00:40:48.479Z",
  "networkStatus": {
   "indicator": "none",
   "description": "All Systems Operational",
-  "updatedAt": "2026-12-08T17:39:10.176Z",
+  "updatedAt": "2026-12-09T00:35:11.712Z",
   "url": "https://status.stellar.org",
   "issues": [],
   "degraded": []
@@ -125,8 +125,7 @@
    "home": "https://decrypt.co",
    "feed": "https://decrypt.co/feed",
    "count": 0,
-   "ok": false,
-   "error": "timeout"
+   "ok": true
   }
  ],
  "items": [

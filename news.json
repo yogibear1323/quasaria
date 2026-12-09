@@ -1,10 +1,10 @@
 {
  "version": 2,
- "generatedAt": "2026-12-09T12:33:22.290Z",
+ "generatedAt": "2026-12-09T15:25:16.508Z",
  "networkStatus": {
   "indicator": "none",
   "description": "All Systems Operational",
-  "updatedAt": "2026-12-09T12:14:35.902Z",
+  "updatedAt": "2026-12-09T13:59:22.670Z",
   "url": "https://status.stellar.org",
   "issues": [],
   "degraded": []
@@ -89,7 +89,8 @@
    "home": "https://status.stellar.org",
    "feed": "https://status.stellar.org/history.atom",
    "count": 4,
-   "ok": true
+   "ok": false,
+   "error": "timeout"
   },
   {
    "id": "stellar-community",

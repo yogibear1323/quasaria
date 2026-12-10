@@ -33,6 +33,33 @@ export function normalizePair(base: string, quote: string): { base: string; quot
   return base === "XLM" && isG(quote) ? { base: quote, quote: "XLM" } : { base, quote };
 }
 
+export const pairId = (base: string, quote: string) => `${base}/${quote}`;
+
+/** Book or candles fetched for one pair. Shown only while that pair is still selected. */
+export type PairPayload<T> = { pair: string; data: T };
+
+const EMPTY_BOOK: Book = { bids: [], asks: [], source: "horizon" };
+
+/**
+ * A payload belongs to the pair it was requested for. A late response for the
+ * previous pair, or state still holding that pair, is not data for `selected`.
+ */
+export function dataForPair<T>(selected: string, loaded: PairPayload<T> | null, fallback: T): T {
+  return loaded !== null && loaded.pair === selected ? loaded.data : fallback;
+}
+
+/** True once a payload for `selected` has landed (an empty book counts; another pair does not). */
+export function readyForPair<T>(selected: string, loaded: PairPayload<T> | null): boolean {
+  return loaded !== null && loaded.pair === selected;
+}
+
+/** Prefill for the limit field. Blank until this pair has a level — never a stand-in from another market. */
+export function seedLimitPrice(book: { bids: { price: number }[]; asks: { price: number }[] }): string {
+  const ref = book.asks[0]?.price ?? book.bids[0]?.price;
+  if (!(typeof ref === "number" && Number.isFinite(ref) && ref > 0)) return "";
+  return ref < 0.01 ? ref.toPrecision(4) : ref.toFixed(5);
+}
+
 /** Curated asset list (stablecoins + popular assets, v3 pools) as picker options. */
 const CURATED_OPTS: PickerOption[] = IS_MAINNET
   ? curatedList("mainnet").filter((a) => a.issuer).map((a) => ({ key: `${a.code}-${a.issuer}`, code: a.code, sub: `${a.name}${a.homeDomain ? ` · ${a.homeDomain}` : ""}`, logo: a.logo }))
@@ -46,7 +73,7 @@ const USDC_OPT: PickerOption = { key: DEFAULT_QUOTE, code: "USDC", sub: IS_MAINN
 
 function LimitPanel({ book, baseKey, quoteKey, BASE, QUOTE }: { book: Book; baseKey: string; quoteKey: string; BASE: string; QUOTE: string }) {
   const [side, setSide] = useState<"buy" | "sell">("buy");
-  const [price, setPriceRaw] = useState(() => (book.asks[0]?.price ?? book.bids[0]?.price ?? 0.1234).toFixed(5));
+  const [price, setPriceRaw] = useState(() => seedLimitPrice(book));
   const [touched, setTouched] = useState(false);
   const setPrice = (v: string) => {
     setTouched(true);
@@ -55,8 +82,8 @@ function LimitPanel({ book, baseKey, quoteKey, BASE, QUOTE }: { book: Book; base
   const [amount, setAmount] = useState("1000");
   const ref = book.asks[0]?.price ?? book.bids[0]?.price;
   useEffect(() => {
-    if (!touched && ref) setPriceRaw(ref < 0.01 ? ref.toPrecision(4) : ref.toFixed(5));
-  }, [ref, touched]);
+    if (!touched) setPriceRaw(seedLimitPrice(book));
+  }, [ref, touched, book]);
   const tx = useTx();
   const total = Number(price) * Number(amount);
   return (
@@ -69,7 +96,7 @@ function LimitPanel({ book, baseKey, quoteKey, BASE, QUOTE }: { book: Book; base
       <div className="notice warn">Missing trustlines (e.g. {QUOTE === "XLM" ? BASE : QUOTE}) are added automatically in the same transaction.</div>
       <button
         className={`btn block ${side}`}
-        disabled={tx.busy}
+        disabled={tx.busy || !(Number(price) > 0)}
         onClick={() =>
           tx.run(`${side} offer`, async () => {
             const b = assetFromKey(baseKey), q = assetFromKey(quoteKey);
@@ -243,38 +270,47 @@ export default function Trade({ mode = "exchange" }: { mode?: "exchange" } = {})
     setParams(n.base === DEFAULT_BASE && n.quote === DEFAULT_QUOTE ? {} : n);
   };
 
-  const [book, setBook] = useState<Book>({ bids: [], asks: [], source: "horizon" });
+  const pair = pairId(baseKey, quoteKey);
   const [bookTick, setBookTick] = useState(0);
-  const [liveCandles, setLiveCandles] = useState<Awaited<ReturnType<typeof fetchTradeCandles>>>(null);
+  // Pair is part of the payload so a response can never paint another market,
+  // including one that resolves after a quick switch (the alive flag drops it;
+  // the pair check is what the render trusts).
+  const [bookState, setBookState] = useState<PairPayload<Book> | null>(null);
+  const [candleState, setCandleState] = useState<PairPayload<Awaited<ReturnType<typeof fetchTradeCandles>>> | null>(null);
+  const bookReady = readyForPair(pair, bookState);
+  const book = dataForPair(pair, bookState, EMPTY_BOOK);
+  const candlesReady = readyForPair(pair, candleState);
+  const liveCandles = dataForPair(pair, candleState, null);
   useEffect(() => {
     let alive = true;
+    const requested = pair;
     const b = assetFromKey(baseKey), q = assetFromKey(quoteKey);
-    setLiveCandles(null);
     const load = async () => {
       const ob = await fetchOrderBook(b, q, false);
-      if (alive) setBook(ob);
+      if (alive) setBookState({ pair: requested, data: ob });
     };
     load();
-    fetchTradeCandles(b, q).then((c) => alive && setLiveCandles(c));
+    fetchTradeCandles(b, q).then((c) => { if (alive) setCandleState({ pair: requested, data: c }); });
     const t = setInterval(load, 15_000);
     return () => {
       alive = false;
       clearInterval(t);
     };
-  }, [baseKey, quoteKey, bookTick]);
+  }, [baseKey, quoteKey, bookTick, pair]);
   const bookMid = book.bids[0] && book.asks[0] ? (book.bids[0].price + book.asks[0].price) / 2 : book.bids[0]?.price ?? book.asks[0]?.price ?? 0;
   // Use Horizon trade history only if it is consistent with the live book (testnet history is often polluted by junk trades). No invented series.
   const { candles, chartSource } = useMemo(() => {
+    if (!candlesReady) return { candles: [] as NonNullable<typeof liveCandles>, chartSource: `Loading Horizon trade history for ${BASE}/${QUOTE}` };
     if (liveCandles && liveCandles.length > 10) {
       const cl = liveCandles.map((c) => c.c).sort((a, b) => a - b);
       const med = cl[Math.floor(cl.length / 2)];
       if (!bookMid || Math.abs(med / bookMid - 1) < 0.3) return { candles: liveCandles, chartSource: "Horizon trade aggregations (1h)" };
     }
     return { candles: [] as NonNullable<typeof liveCandles>, chartSource: `No Horizon trade history for this pair on ${NETWORK}` };
-  }, [liveCandles, bookMid]);
+  }, [candlesReady, liveCandles, bookMid, BASE, QUOTE]);
   const last = bookMid || (candles[candles.length - 1]?.c ?? 0);
   const first = candles[0]?.o ?? 0;
-  const change = useMemo(() => (first && last ? ((last - first) / first) * 100 : 0), [last, first]);
+  const change = useMemo(() => (candles.length && first && last ? ((last - first) / first) * 100 : null), [candles.length, last, first]);
 
   return (
     <>
@@ -282,7 +318,7 @@ export default function Trade({ mode = "exchange" }: { mode?: "exchange" } = {})
         Order-book trading on Stellar's native decentralized exchange (SDEX): live order book, price history, limit orders and instant market buy / sell.
       </PageHead>
       <div className="grid g-trade">
-        <div className="card"><h2>Order book</h2><OrderBook book={book} base={BASE} quote={QUOTE} />{!book.bids.length && !book.asks.length && <p className="muted">No offers on the {NETWORK} SDEX for this pair.</p>}</div>
+        <div className="card"><h2>Order book</h2>{bookReady ? <OrderBook book={book} base={BASE} quote={QUOTE} /> : <p className="muted">Loading offers for {BASE}/{QUOTE}…</p>}{bookReady && !book.bids.length && !book.asks.length && <p className="muted">No offers on the {NETWORK} SDEX for this pair.</p>}</div>
         <div className="grid" style={{ alignContent: "start" }}>
           <div className="card glow">
             <div className="row between ticker" style={{ marginBottom: 10, flexWrap: "wrap", gap: 16 }}>
@@ -294,11 +330,11 @@ export default function Trade({ mode = "exchange" }: { mode?: "exchange" } = {})
                 {(baseOpt?.key === "XLM" || quoteOpt?.key === "XLM") && <Link className="pill cyan" to={XLM_ABOUT_PATH} data-testid="xlm-about-link" title="What XLM is, reserves, fees and network facts">About XLM</Link>}
               </div>
               <Stat label="Mid" value={last ? px(last) : "—"} />
-              <Stat label="Change" value={`${change >= 0 ? "+" : ""}${fmt(change, 2)}%`} className={change >= 0 ? "pos" : "neg"} />
+              <Stat label="Change" value={change == null ? "—" : `${change >= 0 ? "+" : ""}${fmt(change, 2)}%`} className={change == null ? undefined : change >= 0 ? "pos" : "neg"} />
               <Stat label="Best bid" value={book.bids[0] ? px(book.bids[0].price) : "—"} className="pos" />
               <Stat label="Best ask" value={book.asks[0] ? px(book.asks[0].price) : "—"} className="neg" />
             </div>
-            {candles.length ? <PriceChart candles={candles} /> : <div className="muted" style={{ height: 220, display: "grid", placeItems: "center" }}>No price history for {BASE}/{QUOTE} on {NETWORK} yet.</div>}
+            {candles.length ? <PriceChart candles={candles} /> : <div className="muted" style={{ height: 220, display: "grid", placeItems: "center" }}>{candlesReady ? `No price history for ${BASE}/${QUOTE} on ${NETWORK} yet.` : `Loading price history for ${BASE}/${QUOTE}…`}</div>}
             <div className="muted" style={{ fontSize: "0.7rem", textAlign: "right" }}>{chartSource} · asset list, logos & org names: {STELLARCHAIN_ATTRIBUTION}</div>
           </div>
           <div className="grid g-2">

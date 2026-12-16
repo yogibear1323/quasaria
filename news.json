@@ -1,10 +1,10 @@
 {
  "version": 2,
- "generatedAt": "2026-12-15T21:24:31.471Z",
+ "generatedAt": "2026-12-16T00:40:02.684Z",
  "networkStatus": {
   "indicator": "none",
   "description": "All Systems Operational",
-  "updatedAt": "2026-12-15T20:59:10.557Z",
+  "updatedAt": "2026-12-15T23:57:41.282Z",
   "url": "https://status.stellar.org",
   "issues": [],
   "degraded": []
@@ -129,6 +129,20 @@
   }
  ],
  "items": [
+  {
+   "id": "vv97lb",
+   "title": "Stellar CLI v30.1.0 released",
+   "url": "https://github.com/stellar/stellar-cli/releases/tag/v30.1.0",
+   "publishedAt": "2026-12-15T22:28:53.000Z",
+   "excerpt": "✨ Features stellar checkout (experimental): pay for x402-protected resources directly from the CLI. This command is experimental and may change in future releases. (#2886) New setting for .env…",
+   "image": null,
+   "source": "stellar-cli",
+   "sourceName": "Stellar CLI releases",
+   "kind": "release",
+   "tags": [
+    "developers"
+   ]
+  },
   {
    "id": "1ofa7z2",
    "title": "Stellar Ambassador Program: November 2026",
@@ -748,20 +762,6 @@
     "protocol",
     "mainnet",
     "network-status"
-   ]
-  },
-  {
-   "id": "1wqb5nd",
-   "title": "Stellar CLI v28.0.0 released",
-   "url": "https://github.com/stellar/stellar-cli/releases/tag/v28.0.0",
-   "publishedAt": "2026-08-26T19:22:42.000Z",
-   "excerpt": "🚀 New Features 📦 Build contracts in a container — stellar contract build can now run inside a container, giving you reproducible builds without fussing over…",
-   "image": null,
-   "source": "stellar-cli",
-   "sourceName": "Stellar CLI releases",
-   "kind": "release",
-   "tags": [
-    "developers"
    ]
   },
   {

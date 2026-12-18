@@ -1,10 +1,10 @@
 {
  "version": 2,
- "generatedAt": "2026-12-18T18:23:36.133Z",
+ "generatedAt": "2026-12-18T21:21:13.056Z",
  "networkStatus": {
   "indicator": "none",
   "description": "All Systems Operational",
-  "updatedAt": "2026-12-18T17:09:44.589Z",
+  "updatedAt": "2026-12-18T20:35:26.570Z",
   "url": "https://status.stellar.org",
   "issues": [],
   "degraded": []
@@ -97,7 +97,7 @@
    "kind": "blog",
    "home": "https://medium.com/stellar-community",
    "feed": "https://medium.com/feed/stellar-community",
-   "count": 7,
+   "count": 8,
    "ok": true
   },
   {
@@ -129,6 +129,20 @@
   }
  ],
  "items": [
+  {
+   "id": "a8nbku",
+   "title": "SCF #46 Build Award Results",
+   "url": "https://medium.com/stellar-community/scf-46-build-award-results-c5d6d5c42880",
+   "publishedAt": "2026-12-18T18:46:09.000Z",
+   "excerpt": "The Stellar Community Fund is excited to share the SCF #46 cohort, the last round for 2026! This round, 36 projects were awarded across the Open and Integration tracks, totaling approximately $3.2M…",
+   "image": "https://cdn-images-1.medium.com/max/1024/1*AcxNY1h4rZUjcbCKMT8ntQ.png",
+   "source": "stellar-community",
+   "sourceName": "Stellar Community (Medium)",
+   "kind": "blog",
+   "tags": [
+    "ecosystem"
+   ]
+  },
   {
    "id": "48080i",
    "title": "Soroban Rust SDK v30.1.0 released",

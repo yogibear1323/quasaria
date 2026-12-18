@@ -1,10 +1,10 @@
 {
  "version": 2,
- "generatedAt": "2026-12-18T06:28:45.698Z",
+ "generatedAt": "2026-12-18T09:22:33.463Z",
  "networkStatus": {
   "indicator": "none",
   "description": "All Systems Operational",
-  "updatedAt": "2026-12-18T05:59:38.871Z",
+  "updatedAt": "2026-12-18T07:26:20.676Z",
   "url": "https://status.stellar.org",
   "issues": [],
   "degraded": []
@@ -129,6 +129,20 @@
   }
  ],
  "items": [
+  {
+   "id": "48080i",
+   "title": "Soroban Rust SDK v30.1.0 released",
+   "url": "https://github.com/stellar/rs-soroban-sdk/releases/tag/v30.1.0",
+   "publishedAt": "2026-12-18T08:48:59.000Z",
+   "excerpt": "Important Contracts using soroban-sdk v30 must be built with stellar contract build from stellar-cli v30.0.0 or newer. This release contains bug fixes and docs updates. Possibly-Breaking Changes The…",
+   "image": null,
+   "source": "soroban-sdk",
+   "sourceName": "Soroban Rust SDK releases",
+   "kind": "release",
+   "tags": [
+    "developers"
+   ]
+  },
   {
    "id": "vv97lb",
    "title": "Stellar CLI v30.1.0 released",
@@ -644,21 +658,6 @@
    "kind": "blog",
    "tags": [
     "ecosystem"
-   ]
-  },
-  {
-   "id": "1b6t2aw",
-   "title": "Soroban Rust SDK v28.0.0 released",
-   "url": "https://github.com/stellar/rs-soroban-sdk/releases/tag/v28.0.0",
-   "publishedAt": "2026-09-18T03:34:58.000Z",
-   "excerpt": "This is a release supporting Protocol 28. Upgrading requires changes to some contracts. See the migration guide for the full detail on each breaking change below. Breaking changes Build contracts…",
-   "image": null,
-   "source": "soroban-sdk",
-   "sourceName": "Soroban Rust SDK releases",
-   "kind": "release",
-   "tags": [
-    "protocol",
-    "developers"
    ]
   },
   {

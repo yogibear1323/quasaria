@@ -1,6 +1,6 @@
 {
  "version": 2,
- "generatedAt": "2026-12-21T15:21:30.733Z",
+ "generatedAt": "2026-12-21T18:23:25.371Z",
  "networkStatus": {
   "indicator": "none",
   "description": "All Systems Operational",
@@ -25,7 +25,7 @@
    "kind": "blog",
    "home": "https://stellar.org/blog/developers",
    "feed": "https://stellar.org/blog/developers/rss.xml",
-   "count": 6,
+   "count": 7,
    "ok": true
   },
   {
@@ -129,6 +129,20 @@
   }
  ],
  "items": [
+  {
+   "id": "1mjw7cj",
+   "title": "2026 on Stellar: The year money moved and institutional adoption scaled",
+   "url": "https://stellar.org/blog/foundation-news/stellar-2026-year-in-review",
+   "publishedAt": "2026-12-21T00:00:00.000Z",
+   "excerpt": "Real-world assets on Stellar passed $6 billion in 2026. Here is what asset managers, banks, payment companies, and builders brought to the network.",
+   "image": "https://cdn.sanity.io/images/e2r40yh6/production-i18n/0f6502bc30e36758447712cc89963808de1c0520-2048x1536.png",
+   "source": "sdf",
+   "sourceName": "Stellar Development Foundation",
+   "kind": "blog",
+   "tags": [
+    "ecosystem"
+   ]
+  },
   {
    "id": "a8nbku",
    "title": "SCF #46 Build Award Results",
@@ -494,8 +508,8 @@
    "publishedAt": "2026-10-20T00:00:00.000Z",
    "excerpt": "Prepare for Bell, Protocol 30 on Stellar: key dates, release links, preparation steps for SDKs, infrastructure, and validators, and a summary of breaking changes.",
    "image": "https://cdn.sanity.io/images/e2r40yh6/production-i18n/2a3f25bb8b992cbbeba68facaf81b759e9137862-2048x1536.png",
-   "source": "sdf",
-   "sourceName": "Stellar Development Foundation",
+   "source": "sdf-dev",
+   "sourceName": "Stellar Developers blog",
    "kind": "blog",
    "tags": [
     "protocol",

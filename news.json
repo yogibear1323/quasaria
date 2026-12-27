@@ -1,10 +1,10 @@
 {
  "version": 2,
- "generatedAt": "2026-12-27T09:21:18.421Z",
+ "generatedAt": "2026-12-27T21:21:06.850Z",
  "networkStatus": {
   "indicator": "none",
   "description": "All Systems Operational",
-  "updatedAt": "2026-12-27T07:44:20.613Z",
+  "updatedAt": "2026-12-27T19:29:18.098Z",
   "url": "https://status.stellar.org",
   "issues": [],
   "degraded": []
@@ -106,7 +106,7 @@
    "kind": "outlet",
    "home": "https://cointelegraph.com/tags/stellar",
    "feed": "https://cointelegraph.com/rss/tag/stellar",
-   "count": 3,
+   "count": 2,
    "ok": true
   },
   {
@@ -745,20 +745,6 @@
    "kind": "release",
    "tags": [
     "protocol"
-   ]
-  },
-  {
-   "id": "k809um",
-   "title": "Stellar tokenized RWA market more than quadruples to nearly $4B",
-   "url": "https://cointelegraph.com/markets/stellar-tokenized-rwa-market-nears-4b-after-fourfold-2026-growth",
-   "publishedAt": "2026-08-29T19:12:42.000Z",
-   "excerpt": "Stellar’s real-world asset market has expanded rapidly this year as institutional adoption and tokenization activity grow across the network.",
-   "image": "https://s3-images.ctmedia.io/media/article-covers/2026/08/01M17DHDVASPVRK9KZ8KYFMNK1/hi-how-binance-plans-to-bring-tokenized-us-stocks-3.png",
-   "source": "cointelegraph",
-   "sourceName": "Cointelegraph",
-   "kind": "outlet",
-   "tags": [
-    "ecosystem"
    ]
   },
   {
